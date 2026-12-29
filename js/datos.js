@@ -1,7 +1,7 @@
 // Conexión con Supabase: lectura pública de productos y panel con usuario y contraseña
 (() => {
   const URL_ = 'https://zsycldutvzyophayidnq.supabase.co', KEY = 'sb_publishable_4Dn30N56tkNbDue_1PipSw_eXi-kY_2';
-  const T = { products: new Map(), config: new Map() }, listo = {}, subs = [];
+  const T = { products: new Map(), config: new Map(), works: new Map() }, listo = {}, subs = [];
   let sb = null;
   const $ = i => document.getElementById(i);
   const err = (code, message) => Object.assign(new Error(message || code), { code });
@@ -101,6 +101,6 @@
     ver();
     try { if (Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k))) panel(); } catch { /* sin almacenamiento */ }
   });
-  cargar('products'); cargar('config');
+  cargar('products'); cargar('config'); cargar('works');
   window.claude = { use: async n => n === 'db' ? { doc, collection } : n === 'assets' ? dentro : null };
 })();
